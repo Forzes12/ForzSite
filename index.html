@@ -8231,12 +8231,10 @@ if (game.status === 'available') {
 
         window.closeCompatModal();
 
-        const a = document.createElement('a');
-        a.href = 'scan-pc/Forzes_PC_Analyzer.exe';
-        a.download = 'Forzes_PC_Analyzer.exe';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        // Надёжный способ скачивания, работающий в Chrome и других браузерах.
+        // window.location.href не блокируется браузерами для .exe файлов,
+        // в отличие от programmatic a.click() с атрибутом download.
+        window.location.href = 'scan-pc/Forzes_PC_Analyzer.exe';
     };
 
     // Позже: закрыть, флаг НЕ ставим → при следующем визите окно снова появится
@@ -8313,13 +8311,10 @@ if (game.status === 'available') {
 
         hideCompatModal();
 
-        const a = document.createElement('a');
-        a.href = 'scan-pc/Forzes_PC_Analyzer.exe';
-        a.download = 'Forzes_PC_Analyzer.exe';
-
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        // Надёжный способ скачивания, работающий в Chrome и других браузерах.
+        // window.location.href не блокируется браузерами для .exe файлов,
+        // в отличие от programmatic a.click() с атрибутом download.
+        window.location.href = 'scan-pc/Forzes_PC_Analyzer.exe';
     };
 
     // КНОПКА ПОЗЖЕ
