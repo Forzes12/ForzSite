@@ -894,7 +894,7 @@
 
                 <!-- БЛОК ХАРАКТЕРИСТИК ПК -->
 
-<div id="pc-specs-container" class="pc-specs-blur-wrapper" style="margin-top: 20px; padding: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: none; text-align: left;">
+<<div id="pc-specs-container" class="pc-specs-blur-wrapper" style="margin-top: 20px; padding: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); text-align: left; display: none;">
 
     <div class="pc-specs-content">
 
@@ -2452,50 +2452,64 @@
 
 
 
-        // Функция для загрузки ПК того, чей профиль мы смотрим
-
-async function loadVisitorPCSpecs(targetUsername) {
-
-    const container = document.getElementById('visitor-pc-specs-container');
-
+// ===== Загрузка характеристик ПК ТЕКУЩЕГО пользователя =====
+async function loadOwnPCSpecs() {
+    const container = document.getElementById('pc-specs-container');
     if (!container) return;
 
+    const username = localStorage.getItem('username');
+    if (!username) {
+        container.style.display = 'none';
+        return;
+    }
 
-
-    const url = `https://forzes-hub-api.memermemer421.workers.dev/?user=${targetUsername}`;
+    const url = `https://forzes-hub-api.memermemer421.workers.dev/?user=${encodeURIComponent(username)}`;
 
     try {
-
         const response = await fetch(url);
-
         const textData = await response.text();
 
-        if (!textData || textData === 'null') return;
+        if (!textData || textData === 'null' || textData.trim() === '') {
+            container.style.display = 'none';
+            return;
+        }
 
         const data = JSON.parse(textData);
 
-
-
         if (data && data.cpu) {
-
             container.style.display = 'block';
 
-            container.querySelector('.v-spec-cpu').innerText = data.cpu.name || 'Неизвестно';
+            const cpuEl = document.getElementById('spec-cpu');
+            const gpuEl = document.getElementById('spec-gpu');
+            const ramEl = document.getElementById('spec-ram');
+            const osEl  = document.getElementById('spec-os');
 
-            container.querySelector('.v-spec-gpu').innerText = data.gpus && data.gpus[0] ? data.gpus[0].name : 'Неизвестно';
+            if (cpuEl) cpuEl.innerText = data.cpu.name || 'Неизвестно';
+            if (gpuEl) gpuEl.innerText = data.gpus && data.gpus[0] ? data.gpus[0].name : 'Неизвестно';
+            if (ramEl) ramEl.innerText = data.ram ? data.ram.total_gb + ' ГБ' : 'Неизвестно';
+            if (osEl)  osEl.innerText  = data.computer ? data.computer.os : 'Неизвестно';
 
-            container.querySelector('.v-spec-ram').innerText = data.ram ? data.ram.total_gb + ' ГБ' : 'Неизвестно';
-
-            container.querySelector('.v-spec-os').innerText = data.computer ? data.computer.os : 'Неизвестно';
-
+            // Если пользователь скрыл свои характеристики от других — показываем
+            // размытый оверлей, который он может убрать лично для себя
+            const showPcSpecs = localStorage.getItem('userShowPcSpecs');
+            const overlay = document.getElementById('pc-specs-reveal-overlay');
+            if (overlay) {
+                overlay.style.display = (showPcSpecs === 'false') ? 'flex' : 'none';
+            }
+        } else {
+            container.style.display = 'none';
         }
-
-    } catch (error) {
-
-        console.error("Не удалось загрузить данные ПК:", error);
-
+    } catch (e) {
+        console.error('Не удалось загрузить данные ПК (own):', e);
+        container.style.display = 'none';
     }
+}
 
+// ===== Клик по размытому оверлею — показать характеристики себе =====
+function revealOwnPcSpecs(event) {
+    if (event) event.stopPropagation();
+    const overlay = document.getElementById('pc-specs-reveal-overlay');
+    if (overlay) overlay.style.display = 'none';
 }
 
         
@@ -4821,212 +4835,66 @@ avatar: localStorage.getItem('userAvatar') || 'default',
         // Показать страницу пользователя
 
         function showUserPage() {
-
-            const userPage = document.getElementById('user-page');
-
-            if (userPage) {
-
-                const username = localStorage.getItem('username') || 'Пользователь';
-
-                const isDeveloper = localStorage.getItem('isDeveloper') === 'true';
-
-                const developerCheckmark = isDeveloper ? getDevCheckmarkHtml('#10b981', 'Разработчик', true) : '';
-
-                userPage.querySelector('.user-page-title').innerHTML = username + developerCheckmark;
-
-                userPage.querySelector('#userPageUsername').textContent = '@' + username;
-
-                
-
-                // Показать/скрыть меню настройки галочки для разработчиков
-
-                const badgeMenuItem = document.getElementById('developerBadgeMenuItem');
-
-                if (badgeMenuItem) {
-
-                    badgeMenuItem.style.display = isDeveloper ? 'block' : 'none';
-
-                }
-
-                
-
-// Восстановить настройки профиля из Firebase при входе
-
-                if (username) {
-
-                    getUserFromFirebase(username).then(user => {
-
-                        if (user) {
-
-                            // Дата регистрации: берём из записи аккаунта, а если её там
-
-                            // нет — дописываем текущей, чтобы профиль никогда не показывал
-
-                            // выдуманную дату (раньше светился дефолтный «2024»)
-
-                            if (parseCreatedAt(user.createdAt)) {
-
-                                rememberCreatedAt(username, user.createdAt);
-
-                            } else {
-
-                                const createdAtIso = new Date().toISOString();
-
-                                rememberCreatedAt(username, createdAtIso);
-
-                                updateUserInFirebase(username, { createdAt: createdAtIso });
-
-                            }
-
-                            renderJoinDate(username);
-
-                            // ВАЖНО: локальный выбор главнее — Firebase только ДОПОЛНЯЕТ отсутствующие
-
-                            // настройки (иначе гонка синка возвращала старую рамку с режимом «карточка»)
-
-                            if (user.userFrame && !localStorage.getItem('userFrame')) localStorage.setItem('userFrame', user.userFrame);
-
-                            if (user.userFrameMode && !localStorage.getItem('userFrameMode')) localStorage.setItem('userFrameMode', user.userFrameMode);
-
-                            if (user.userBackground && !localStorage.getItem('userBackground')) localStorage.setItem('userBackground', user.userBackground);
-
-                            if (user.userAvatarEffect && !localStorage.getItem('userAvatarEffect')) localStorage.setItem('userAvatarEffect', user.userAvatarEffect);
-
-                            // Новые независимые слоты рамок (только если ещё не выбраны локально)
-
-                            if (user.userCircleFrame && !localStorage.getItem('userCircleFrame')) localStorage.setItem('userCircleFrame', user.userCircleFrame);
-
-                            if (user.userPanelFrame && !localStorage.getItem('userPanelFrame')) localStorage.setItem('userPanelFrame', user.userPanelFrame);
-
-                            if (user.avatar) localStorage.setItem('userAvatar', user.avatar);
-
-                            if (user.avatarData) localStorage.setItem('avatarData', user.avatarData);
-
-                            if (user.downloads) {
-
-                                const storageKey = `userDownloads_${username.toLowerCase()}`;
-
-                                localStorage.setItem(storageKey, JSON.stringify(user.downloads));
-
-                            }
-
-                            // Восстановить favoriteGames из Firebase в localStorage
-
-                                                        if (user.favoriteGames && user.favoriteGames.length > 0) {
-
-                                const syncVotes = {};
-
-                                user.favoriteGames.forEach(gameId => {
-
-                                    syncVotes[gameId] = 'like';
-
-                                });
-
-                                localStorage.setItem('userVotes', JSON.stringify(syncVotes));
-
-                            }
-
-                            
-
-                            // Подтягиваем настройку показа характеристик ПК из БД
-
-                            if (user.showPcSpecs !== undefined && !localStorage.getItem('userShowPcSpecs')) {
-
-                                localStorage.setItem('userShowPcSpecs', user.showPcSpecs ? 'true' : 'false');
-
-                            }
-
-                            // Применяем размытие
-
-                            applyPcSpecsVisibility();
-
-                        }
-
-                        // Загрузить сохраненный аватар
-
-                        loadUserAvatar();
-
-                        // Загрузить настройки профиля (рамки, фон, эффекты)
-
-                        loadUserProfileSettings();
-
-                        updateDownloadsCount();
-
-                        // Обновить счетчик избранного
-
-                        updateFavoritesCount();
-
-                        if (localStorage.getItem('username')) syncProfileToFirebase();
-
-                        // Показать страницу
-
-                        switchPage('user-page');
-
-                    }).catch(() => {
-
-                        // Загрузить сохраненный аватар
-
-                        loadUserAvatar();
-
-                        // Загрузить настройки профиля (рамки, фон, эффекты)
-
-                        loadUserProfileSettings();
-
-                        updateDownloadsCount();
-
-                        // Обновить счетчик избранного
-
-                        updateFavoritesCount();
-
-                        // Показать страницу
-
-                        switchPage('user-page');
-
-                    });
-
-                } else {
-
-                    // Загрузить сохраненный аватар
-
-                    loadUserAvatar();
-
-                    // Загрузить настройки профиля (рамки, фон, эффекты)
-
-                    loadUserProfileSettings();
-
-                    updateDownloadsCount();
-
-                    // Обновить счетчик избранного
-
-                    updateFavoritesCount();
-
-                    // Показать страницу
-
-                    switchPage('user-page');
-
-                }
-
-                
-
-                // Показать галочку статуса разработчика
-
-                const devStatusBadge = document.getElementById('devStatusBadge');
-
-                if (devStatusBadge) {
-
-                    devStatusBadge.style.display = isDeveloper ? 'inline-block' : 'none';
-
-                }
-
-                
-
-                // Установить реальную дату регистрации (без захардкоженных годов)
-
-                renderJoinDate(username);
-
-            }
-
+    const username = localStorage.getItem('username');
+    if (!username) {
+        showAuthModal('login');
+        return;
+    }
+
+    // === Ник и дата ===
+    const unameEl = document.getElementById('userPageUsername');
+    if (unameEl) unameEl.textContent = '@' + username;
+
+    const joinEl = document.getElementById('joinDate');
+    if (joinEl) {
+        const createdAt = localStorage.getItem('userCreatedAt');
+        joinEl.textContent = formatJoinDate(createdAt) || '—';
+    }
+
+    // === Аватар ===
+    const avatarDisplay = document.getElementById('userAvatarDisplay');
+    if (avatarDisplay) {
+        const avatar = localStorage.getItem('userAvatar') || 'default';
+        const avatarData = localStorage.getItem('avatarData');
+        if (avatar === 'custom' && avatarData) {
+            avatarDisplay.innerHTML = `<img src="${avatarData}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+        } else {
+            const icon = getAvatarIcon(avatar);
+            avatarDisplay.innerHTML = `<i class="fas fa-${icon}"></i>`;
         }
+    }
+
+    // === Статистика ===
+    const downloadsEl = document.getElementById('downloadsCount');
+    if (downloadsEl) downloadsEl.textContent = localStorage.getItem('downloadsCount') || '0';
+
+    const favEl = document.getElementById('favoritesCount');
+    if (favEl) {
+        try {
+            const votes = JSON.parse(localStorage.getItem('userVotes') || '{}');
+            const liked = Object.values(votes).filter(v => v === 'like').length;
+            favEl.textContent = liked;
+        } catch (e) { favEl.textContent = '0'; }
+    }
+
+    // === Рамки профиля ===
+    materializeFrameSlots();
+    const slots = resolveFrameSlots({}, false);
+    const frameWrapper = document.getElementById('profileFrameWrapper');
+    if (frameWrapper) {
+        const circleFrame = slots.circle ? getGlobalFrames()[slots.circle] : null;
+        if (circleFrame) {
+            if (circleFrame.gradient) frameWrapper.style.background = circleFrame.gradient;
+            if (circleFrame.border) frameWrapper.style.border = circleFrame.border;
+            if (circleFrame.glow) frameWrapper.style.boxShadow = circleFrame.glow;
+        }
+    }
+
+    switchPage('user-page');
+
+    // ↓↓↓ ГЛАВНОЕ: загрузка характеристик ПК ↓↓↓
+    loadOwnPCSpecs();
+}
 
         
 
@@ -7947,90 +7815,28 @@ localStorage.setItem('userVotes', JSON.stringify(userVotes));
         // Показать настройки профиля
 
 function showProfileSettings() {
+    const currentUsername = localStorage.getItem('username');
+    if (!currentUsername) return;
 
-             const settingsModal = document.getElementById('profileSettingsModal');
+    const unameInput = document.getElementById('currentUsername');
+    if (unameInput) unameInput.value = currentUsername;
 
-             if (settingsModal) {
+    const bgSelect = document.getElementById('profileBackgroundSetting');
+    if (bgSelect) bgSelect.value = localStorage.getItem('userBackground') || 'default';
 
-                 // Заполнить текущие значения
+    const effSelect = document.getElementById('profileAvatarEffectSetting');
+    if (effSelect) effSelect.value = localStorage.getItem('userAvatarEffect') || 'none';
 
-                 document.getElementById('currentUsername').value = localStorage.getItem('username') || '';
+    // ↓↓↓ ГЛАВНОЕ: предзаполнить чекбокс видимости ПК ↓↓↓
+    const pcCheckbox = document.getElementById('profileShowPcSpecs');
+    if (pcCheckbox) {
+        const saved = localStorage.getItem('userShowPcSpecs');
+        pcCheckbox.checked = (saved !== 'false');   // по умолчанию — показывать
+    }
 
-                 
-
-                 // Скрыть/показать секцию изменения пароля для разработчиков
-
-                 const isDeveloper = localStorage.getItem('isDeveloper') === 'true';
-
-                 const passwordSection = document.getElementById('passwordChangeSection');
-
-                 if (passwordSection) {
-
-                     passwordSection.style.display = isDeveloper ? 'none' : 'block';
-
-                 }
-
-
-
-                 // Динамически заполнить список фонов из глобальной конфигурации
-
-                 const bgSelect = document.getElementById('profileBackgroundSetting');
-
-                 if (bgSelect && getGlobalBackgrounds) {
-
-                     const backgrounds = getGlobalBackgrounds();
-
-                     bgSelect.innerHTML = '';
-
-                     for (const key in backgrounds) {
-
-                         const opt = document.createElement('option');
-
-                         opt.value = key;
-
-                         opt.textContent = backgrounds[key].name || key;
-
-                         bgSelect.appendChild(opt);
-
-                     }
-
-                     bgSelect.value = localStorage.getItem('userBackground') || 'default';
-
-                 }
-
-                 
-
-                 // Выбрать текущий эффект аватара
-
-                 const effectSelect = document.getElementById('profileAvatarEffectSetting');
-
-                 if (effectSelect) {
-
-                     effectSelect.value = localStorage.getItem('userAvatarEffect') || 'none';
-
-                 }
-
-
-
-                 // ДОБАВИТЬ ЭТО:
-
-        const pcSpecsToggle = document.getElementById('profileShowPcSpecs');
-
-        if (pcSpecsToggle) {
-
-            pcSpecsToggle.checked = localStorage.getItem('userShowPcSpecs') !== 'false';
-
-        }
-
-
-
-                 settingsModal.style.display = 'flex';
-
-                 document.body.style.overflow = 'hidden';
-
-             }
-
-         }
+    const modal = document.getElementById('profileSettingsModal');
+    if (modal) modal.style.display = 'flex';
+}
 
         
 
@@ -8050,113 +7856,81 @@ function showProfileSettings() {
 
         
 
-function saveProfileSettings() {
+async function saveProfileSettings() {
+    const currentUsername = localStorage.getItem('username');
+    if (!currentUsername) return;
 
-             const newUsername = document.getElementById('currentUsername').value.trim();
+    const newUsername = document.getElementById('currentUsername')?.value.trim();
+    const oldPass = document.getElementById('oldPassword')?.value || '';
+    const newPass = document.getElementById('newPassword')?.value || '';
+    const confirmPass = document.getElementById('confirmPassword')?.value || '';
+    const bg = document.getElementById('profileBackgroundSetting')?.value || 'default';
+    const effect = document.getElementById('profileAvatarEffectSetting')?.value || 'none';
+    const showPcSpecs = document.getElementById('profileShowPcSpecs')?.checked ?? true;
 
-             const oldPassword = document.getElementById('oldPassword').value;
+    // === Сохранение фона и эффекта ===
+    localStorage.setItem('userBackground', bg);
+    localStorage.setItem('userAvatarEffect', effect);
 
-             const newPassword = document.getElementById('newPassword').value;
+    // === НОВОЕ: сохранение флага видимости ПК ===
+    // a) в localStorage — для loadOwnPCSpecs (свой профиль)
+    localStorage.setItem('userShowPcSpecs', showPcSpecs ? 'true' : 'false');
 
-             const confirmPassword = document.getElementById('confirmPassword').value;
-
-             const storedPassword = localStorage.getItem('password') || '';
-
-             const isDeveloper = localStorage.getItem('isDeveloper') === 'true';
-
-             
-
-             // Разработчики не могут менять пароль
-
-             if (!isDeveloper && (newPassword || confirmPassword)) {
-
-                 if (oldPassword !== storedPassword) {
-
-                     alert('Неверный старый пароль!');
-
-                     return;
-
-                 }
-
-                 if (newPassword !== confirmPassword) {
-
-                     alert('Новые пароли не совпадают!');
-
-                     return;
-
-                 }
-
-                 localStorage.setItem('password', newPassword);
-
-             }
-
-             
-
-             if (newUsername) {
-
-                 localStorage.setItem('username', newUsername);
-
-             }
-
-             
-
-             // Сохранить выбранный фон страницы профиля
-
-             const bgSetting = document.getElementById('profileBackgroundSetting');
-
-             if (bgSetting && bgSetting.value) {
-
-                 localStorage.setItem('userBackground', bgSetting.value);
-
-                 applyUserBackgroundToProfile();
-
-                 syncProfileToFirebase();
-
-             }
-
-             
-
-             // Сохранить выбранный эффект аватара
-
-             const effectSetting = document.getElementById('profileAvatarEffectSetting');
-
-             if (effectSetting && effectSetting.value) {
-
-                 localStorage.setItem('userAvatarEffect', effectSetting.value);
-
-                 applyUserAvatarEffectToProfile();
-
-                 syncProfileToFirebase();
-
-             }
-
-
-
-             // ДОБАВИТЬ ЭТО ПЕРЕД alert('Настройки сохранены!'):
-
-    const pcSpecsToggle = document.getElementById('profileShowPcSpecs');
-
-    if (pcSpecsToggle) {
-
-        localStorage.setItem('userShowPcSpecs', pcSpecsToggle.checked ? 'true' : 'false');
-
-        syncProfileToFirebase(); // Синхронизируем с БД
-
-        applyPcSpecsVisibility(); // Применяем размытие сразу
-
+    // b) в Firebase — для loadVisitorPCSpecs (чужие профили)
+    if (database) {
+        try {
+            await database.ref('users/' + currentUsername.toLowerCase())
+                .update({ showPcSpecs: showPcSpecs });
+        } catch (e) {
+            console.error('showPcSpecs save error:', e);
+        }
     }
 
-             
+    // === Смена имени ===
+    if (newUsername && newUsername !== currentUsername) {
+        const exists = await getUserFromFirebase(newUsername);
+        if (exists) {
+            showNotification('Это имя уже занято');
+            return;
+        }
+        if (database) {
+            try {
+                await database.ref('users/' + currentUsername.toLowerCase()).remove();
+                await database.ref('users/' + newUsername.toLowerCase()).set({
+                    username: newUsername,
+                    password: localStorage.getItem('password') || '',
+                    createdAt: localStorage.getItem('userCreatedAt') || new Date().toISOString(),
+                    showPcSpecs: showPcSpecs
+                });
+            } catch (e) { console.error(e); }
+        }
+        localStorage.setItem('username', newUsername);
+    }
 
-             
+    // === Смена пароля ===
+    if (newPass) {
+        if (oldPass !== (localStorage.getItem('password') || '')) {
+            showNotification('Старый пароль неверен');
+            return;
+        }
+        if (newPass !== confirmPass) {
+            showNotification('Пароли не совпадают');
+            return;
+        }
+        localStorage.setItem('password', newPass);
+        if (database) {
+            const uname = (newUsername || currentUsername).toLowerCase();
+            try { await database.ref('users/' + uname).update({ password: newPass }); }
+            catch (e) { console.error(e); }
+        }
+    }
 
-             alert('Настройки сохранены!');
+    closeProfileSettingsModal();
+    showNotification('Настройки сохранены');
 
-             closeProfileSettingsModal();
-
-             showUserPage();
-
-         }
+    // ↓↓↓ ГЛАВНОЕ: перерисовать блок ПК сразу ↓↓↓
+    loadOwnPCSpecs();
+}
 
         
 
