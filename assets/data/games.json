@@ -2044,119 +2044,6 @@
             }
         }
     },
-    "Need for Speed Most Wanted Limited Edition": {
-        "title": "Need for Speed Most Wanted Limited Edition",
-        "description": "Погрузитесь в гиперреалистичный симулятор настройки и вождения редчайшего японского суперкара — Nid Four Speed Bridge в эксклюзивной вентилируемой версии. Эта игра — не просто гонка, а инженерный симулятор и любовное письмо автомобильной культуре. Ваша задача — не просто выиграть заезды, а понять душу этой уникальной машины: тонко настраивать каждый компонент, от геометрии подвески до угла атаки активного антикрыла, и чувствовать, как меняется её поведение на треке. Исследуйте динамическую модель, не имеющую аналогов, и докажите, что вы — настоящий пилот-инженер, способный раскрыть потенциал этого технологического шедевра.",
-        "image": "game-screenshot/c2660fe927_need-for-speed-most-wanted-2012-4593.jpg",
-        "size": "25 GB",
-        "year": "2024",
-        "updated": "10.05.2024",
-        "status": "available",
-        "mode": "offline",
-        "category": "Need For Speed",
-        "tags": [
-            "Nid Four Speed Bridge",
-            "Vented Limited Edition",
-            "My Summer Car Mod",
-            "Car Building",
-            "Engine Parts",
-            "Performance Tuning"
-        ],
-        "torrentFile": "torrent/Need-for-Speed-Most-Wanted-Limited-Edition.torrent",
-        "virus_check": "https://www.virustotal.com/gui/file/009579a9d9d2b50f5ea2d7efa7df6c9c941c10568e2b539dccc65d17df2a8d4e",
-        "trailer": "https://drive.google.com/file/d/1aYPllABQx7-Q5-aXcXzxQq0nwoiHupeB/preview",
-        "trailer1": "https://drive.google.com/file/d/1ugMcD8KMIB3LuCInO5IHkhl3xDVhgx2F/preview",
-        "screenshots": [
-            "game-screenshot/1612769394_1scr-94935638.jpg",
-            "game-screenshot/1612769396_2scr-87315166.jpg",
-            "game-screenshot/1612769383_3scr-739149848.jpg"
-        ],
-        "specs": {
-            "Жанр": "Автосимулятор (Hardcore), Инженерный симулятор, Гонки, Симулятор настройки",
-            "Разработчик": "Precision Garage Simulations",
-            "Издатель": "Boutique Interactive",
-            "Платформа": "PC"
-        },
-        "systemRequirements": {
-            "minimum": {
-                "OS": "Windows 10 (64-bit)",
-                "Processor": "Intel Core i5-9600K / AMD Ryzen 5 3600",
-                "Memory": "16 GB RAM",
-                "Graphics": "NVIDIA GeForce GTX 1660 Ti / AMD Radeon RX 5600 XT (6GB VRAM)",
-                "Storage": "30 GB available space (SSD обязательно)",
-                "Peripherals": "Руль с педалями и поддержкой force feedback настоятельно рекомендуется"
-            },
-            "recommended": {
-                "OS": "Windows 10/11 (64-bit)",
-                "Processor": "Intel Core i7-12700K / AMD Ryzen 7 5800X3D",
-                "Memory": "32 GB RAM",
-                "Graphics": "NVIDIA GeForce RTX 3070 / AMD Radeon RX 6800 XT (8GB+ VRAM)",
-                "Storage": "30 GB available space (NVMe SSD)",
-                "Peripherals": "Прямой приводный руль, педали с датчиком нагрузки, амортизаторная ручка КПП"
-            }
-        }
-    },
-    "Need for Speed (2016)": {
-        "title": "Need for Speed (2016)",
-        "description": "Возрождение легенды уличных гонок! Действие игры разворачивается в вымышленном городе Вентура-Бэй, где царит атмосфера ночной автомобильной культуры. Вас ждёт полное погружение в мир нелегальных стрит-рейсинга, тюнинга и бандитских скоростей. Снимите на камеру свои самые дерзкие заезды, победы и полицейские погони, чтобы стать иконой андерграунд-сцены. Кастомизируйте автомобили с невероятной детализацией, соревнуйтесь с живыми игроками в всегда активном открытом мире и докажите, что вы — самый быстрый гонщик города. Это любовное письмо фанатам оригинальной серии с современной графикой и кинематографичной подачей.",
-        "image": "game-screenshot/need-for-speed-2016-6852.jpg",
-        "size": "19 GB",
-        "year": "2015",
-        "updated": "15.03.2016",
-        "status": "available",
-        "mode": "offline",
-        "category": "Need For Speed",
-        "tags": [
-            "Need for Speed",
-            "Need for Speed 2015",
-            "Ghost Games",
-            "EA",
-            "Racing",
-            "Open World",
-            "Live Action",
-            "Night Only",
-            "Ventura Bay",
-            "Customization"
-        ],
-        "torrentFile": "torrent/Need_for_Speed-GameWorks.torrent",
-        "buyGame": "https://ggsel.net/catalog/product/avto-24-7-need-for-speed-deluxe-edition-rf-mir-steam-podarok-102112687",
-        "virus_check": "https://www.virustotal.com/gui/file/350894d2205e955899b8fc5c45bd75c2c2718dd2d8d5c64ead116359e6dd49ce?nocache=1",
-        "trailer": "https://drive.google.com/file/d/1y-N_Dffen_gDTD5-dHv9ctpRIRA4mu4l/preview",
-        "screenshots": [
-            "game-screenshot/1scr-87867543.jpg",
-            "game-screenshot/2scr-08008007.jpg",
-            "game-screenshot/3scr-90772543.jpg",
-            "game-screenshot/4scr-25579745.jpg",
-            "game-screenshot/5scr-458980737.jpg",
-            "game-screenshot/6scr-28743293.jpg"
-        ],
-        "specs": {
-            "Жанр": "Гонки, Аркада, Открытый мир, Автосимулятор (аркадный)",
-            "Разработчик": "Ghost Games",
-            "Издатель": "Electronic Arts",
-            "Платформа": "PC"
-        },
-        "systemRequirements": {
-            "minimum": {
-                "OS": "Windows 7 64-bit",
-                "Processor": "Intel Core i3-4130 / AMD FX-4130",
-                "Memory": "6 GB RAM",
-                "Graphics": "NVIDIA GeForce GTX 750 Ti / AMD Radeon HD 7850 (2GB VRAM)",
-                "Storage": "22 GB available space",
-                "DirectX": "Версии 11",
-                "Network": "Широкополосное подключение к интернету"
-            },
-            "recommended": {
-                "OS": "Windows 8.1 64-bit",
-                "Processor": "Intel Core i5-4690 / AMD FX-8350",
-                "Memory": "8 GB RAM",
-                "Graphics": "NVIDIA GeForce GTX 970 / AMD Radeon R9 290 (4GB VRAM)",
-                "Storage": "22 GB available space (SSD рекомендуется)",
-                "DirectX": "Версии 11",
-                "Network": "Широкополосное подключение к интернету"
-            }
-        }
-    },
     "Need for Speed Payback": {
         "title": "Need for Speed Payback",
         "description": "Стильный кинематографичный экшен о мести и скорости в открытом мире! Действия разворачиваются в Лас-Вегасе будущего — городе Фортуна-Вэлли, где правят банды уличных гонщиков и коррумпированные власти. Вы — член экипажа The Outlaws, преданный своими же и жаждущий отомстить. Примите участие в дерзких хепендингах с преследованиями, взрывами и невероятными трюками. Собирайте и кастомизируйте уникальные автомобили для разных дисциплин: гонок, дрифта, офф-роуда и «бегства». Окунитесь в мир блокбастера за рулем, где каждая погоня — как сцена из фильма, а каждый тюнинг — шаг к восстановлению справедливости.",
@@ -4605,6 +4492,51 @@
                 "Видеокарта": "NVIDIA RTX 2060",
                 "DirectX": "12",
                 "Свободное место": "30"
+            }
+        }
+    },
+    "Grand Theft Auto VI": {
+        "title": "Grand Theft Auto VI",
+        "description": "Grand Theft Auto VI - Джейсон и Лусия всегда понимали, что шансов у них немного. Один неудачный налёт — и самый солнечный городок Америки превращается для них в самое мрачное место на свете.",
+        "image": "avatars/1b8b6beda27faad5f73f4b020936bb1e.png",
+        "size": "208 GB",
+        "year": "2026",
+        "updated": "19.11.2026",
+        "status": "available",
+        "mode": "offline",
+        "category": "Rockstar Games",
+        "tags": [
+            "Grand Theft Auto VI",
+            "Grand Theft Auto",
+            "Grand Theft",
+            "Grand"
+        ],
+        "torrentFile": "torrent/Grand Theft Auto VI.torrent",
+        "virus_check": "https://www.virustotal.com/gui/file/7187ce992f99d53c2071b0d550a39762847b93075f86a275c74150856a10b118?nocache=1",
+        "trailer": "https://www.youtube.com/embed/_yl5ELcmugI",
+        "trailer_GameSpot": "",
+        "buyGame": "",
+        "screenshots": [
+            "game-screenshot/_2d8a653d5f46e8e4d34c06c3fd0c5691.jpg",
+            "game-screenshot/_790d1c8173de6e14b124dc48daa5dd1c.jpg",
+            "game-screenshot/_b0e90a28f266c7e3064554c2534b5c64.jpg",
+            "game-screenshot/_2b4577550b9e5e62c24dbd3188c47eaf.jpg",
+            "game-screenshot/_97d46ee91b4dee51f58ac9ff27b139ae.jpg",
+            "game-screenshot/_45f4a5a9729172a32381830d0fda4002.jpg"
+        ],
+        "specs": {
+            "Жанр": "Action",
+            "Разработчик": " Rockstar Games",
+            "Издатель": " Rockstar Games",
+            "Платформа": "PlayStation 5, Xbox Series X|S, Xbox One, ПК"
+        },
+        "systemRequirements": {
+            "minimum": {
+                "Операционная система": "Windows 10/11 64-bit",
+                "Процессор": "Intel Core i5-10600K / AMD Ryzen 5 3600",
+                "Оперативная память": "16 GB ОЗУ",
+                "Видеокарта": "NVIDIA GeForce RTX 2060 / AMD Radeon RX 6600 XT",
+                "Свободное место": "SSD 208 GB"
             }
         }
     },
