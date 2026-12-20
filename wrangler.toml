@@ -1,0 +1,13 @@
+name = "forzes-hub-api"
+main = "worker.js"
+compatibility_date = "2026-12-14"
+
+[[observability.enable]]
+source = "logs"
+
+[[observability.enable]]
+source = "traces"
+
+[[triggers]]
+name = "guest-cleanup-cron"
+cron = "0 * * * *"  # Every hour

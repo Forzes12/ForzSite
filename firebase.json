@@ -50,7 +50,16 @@
   "database": {
     "rules": {
       ".read": true,
-      ".write": true
+      ".write": true,
+      "guest_profiles": {
+        ".read": true,
+        ".write": true,
+        "$guestId": {
+          ".validate": "newData.hasChildren(['id', 'nickname', 'passwordHash', 'createdAt', 'expiresAt', 'actionsRemaining', 'type'])",
+          ".validate": "newData.child('type').val() === 'guest'",
+          ".validate": "newData.child('actionsRemaining').val() >= 0 && newData.child('actionsRemaining').val() <= 5"
+        }
+      }
     }
   }
 }
