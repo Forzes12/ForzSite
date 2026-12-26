@@ -125,6 +125,9 @@
             </div>
             <button class="auth-btn login-btn" id="loginBtn" onclick="showAuthModal('login')">Войти</button>
             <button class="auth-btn register-btn" id="registerBtn" onclick="showAuthModal('register')">Регистрация</button>
+            <button class="auth-btn guest-btn" id="guestBtn" onclick="showGuestModal()">
+                <i class="fas fa-user-secret"></i> Гость
+            </button>
             <div class="user-menu" id="userMenu" style="display: none;">
                 <button class="avatar-btn" id="navAvatarBtn" onclick="showUserPage()" title="Профиль" aria-label="Профиль">
                     <div class="avatar-circle" id="navAvatarDisplay">
@@ -159,6 +162,7 @@
             <li><a href="#contact" onclick="navigateToSection('#contact'); closeMobileMenu(); return false;">Все ссылки</a></li>
             <li><a href="#" onclick="showAuthModal('login'); closeMobileMenu(); return false;">Войти</a></li>
             <li><a href="#" onclick="showAuthModal('register'); closeMobileMenu(); return false;">Регистрация</a></li>
+            <li><a href="#" onclick="showGuestModal(); closeMobileMenu(); return false;"><i class="fas fa-user-secret" style="margin-right: 8px;"></i>Гость</a></li>
             <li><a href="#" onclick="showUserPage(); closeMobileMenu(); return false;" id="mobileProfileLink" style="display: none;"><i class="fas fa-user" style="margin-right: 8px;"></i>Профиль</a></li>
             <li><a href="#" onclick="logoutUser(); closeMobileMenu(); return false;" id="mobileLogoutLink" style="display: none;"><i class="fas fa-right-from-bracket" style="margin-right: 8px;"></i>Выход</a></li>
         </ul>
@@ -199,6 +203,11 @@
         <i class="fab fa-google-plus-g" style="font-size: 1.2rem;"></i> Войти с Google
     </button>
 </div>
+<div id="registerFromLoginContainer" style="width: 100%; margin-top: 10px; text-align: center;">
+    <button onclick="showAuthModal('register')" style="width: 100%; padding: 12px 20px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);">
+        <i class="fas fa-user-plus" style="font-size: 1.2rem;"></i> Зарегистрироваться
+    </button>
+</div>
                 
                 <div id="authConfirmField" style="display: none;">
                     <label style="color: #cbd5e1; font-size: 0.9rem; margin-bottom: 5px; display: block;">Подтвердите пароль</label>
@@ -233,16 +242,21 @@
     <div style="background: linear-gradient(135deg, #1e293b, #0f172a); padding: 30px; border-radius: 20px; max-width: 620px; width: 95%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
         <div style="text-align: center; margin-bottom: 20px;">
             <h2 style="margin: 0 0 8px 0; color: white; font-size: 1.6rem;"><i class="fas fa-user-secret" style="color: var(--primary);"></i> Гостевой вход</h2>
-            <p style="color: #94a3b8; margin: 0; font-size: 14px;">Выберите один из временных аккаунтов ниже</p>
+            <p id="guestTimerDisplay" style="color: #34d399; margin: 4px 0 0 0; font-size: 0.95rem; font-weight: 600; font-family: 'SF Mono', monospace;"></p>
+            <p style="color: #94a3b8; margin: 8px 0 0 0; font-size: 14px;">Выберите один из временных аккаунтов ниже</p>
         </div>
-        <div id="guestCards" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;"></div>
-        <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <div id="guestCards" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;"></div>
+        <div id="guestEmptyState" style="display: none; text-align: center; color: #ef4444; padding: 30px;">
+            <i class="fas fa-clock" style="font-size: 2rem; margin-bottom: 12px;"></i>
+            <p style="margin: 0;">Лимит гостевого аккаунта исчерпан или время истекло</p>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
             <button type="button" onclick="generateGuestAccounts()"
-                style="flex: 1; padding: 12px 20px; background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: 600;">
-                <i class="fas fa-rotate"></i> Обновить
+                style="flex: 1; padding: 14px 20px; background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+                <i class="fas fa-rotate" style="margin-right: 8px;"></i>Обновить аккаунты
             </button>
             <button type="button" onclick="closeGuestModal()"
-                style="flex: 1; padding: 12px 20px; background: transparent; color: #94a3b8; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; font-size: 0.95rem;">
+                style="flex: 1; padding: 14px 20px; background: transparent; color: #94a3b8; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; cursor: pointer; font-size: 0.95rem; transition: all 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#94a3b8'">
                 Отмена
             </button>
         </div>
@@ -1500,6 +1514,7 @@ if (user.username) {
     const errorDiv = document.getElementById('authError');
     const googleContainer = document.getElementById('googleAuthContainer');
     const guestContainer = document.getElementById('guestAuthContainer');
+    const registerFromLoginContainer = document.getElementById('registerFromLoginContainer');
 
     errorDiv.style.display = 'none';
     document.getElementById('authUsername').value = '';
@@ -1512,18 +1527,20 @@ if (user.username) {
         submitText.textContent = 'Зарегистрироваться';
         confirmField.style.display = 'none';
         submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-        // В регистрации — никаких Google и Гостя
+        // В регистрации — никаких Google, Гостя и кнопки перехода к регистрации
         if (googleContainer) googleContainer.style.display = 'none';
         if (guestContainer) guestContainer.style.display = 'none';
+        if (registerFromLoginContainer) registerFromLoginContainer.style.display = 'none';
     } else {
         title.innerHTML = '<i class="fas fa-sign-in-alt" style="color: var(--primary);"></i> Вход';
         subtitle.textContent = 'Войдите в свой аккаунт';
         submitText.textContent = 'Войти';
         confirmField.style.display = 'none';
         submitBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--primary-dark))';
-        // Во входе — показываем обе кнопки
+        // Во входе — показываем кнопки Google, Гостя и перехода к регистрации
         if (googleContainer) googleContainer.style.display = 'block';
         if (guestContainer) guestContainer.style.display = 'block';
+        if (registerFromLoginContainer) registerFromLoginContainer.style.display = 'block';
     }
 
     modal.style.display = 'flex';
@@ -2156,8 +2173,207 @@ localUsers[username.toLowerCase()] = { username, password, isDeveloper: false, h
                 if (mobileLogoutLink) mobileLogoutLink.style.display = 'none';
             }
         }
+// ========== ГОСТЕВАЯ СИСТЕМА ==========
+function showGuestModal() {
+    const modal = document.getElementById('guestModal');
+    const timerDisplay = document.getElementById('guestTimerDisplay');
+    const emptyState = document.getElementById('guestEmptyState');
+    const cardsContainer = document.getElementById('guestCards');
+    if (emptyState) emptyState.style.display = 'none';
+    if (cardsContainer) cardsContainer.style.display = 'grid';
+    const existingGuest = localStorage.getItem('guestUsername');
+    const guestExpiry = localStorage.getItem('guestExpiry');
+    const now = Date.now();
+    if (existingGuest && guestExpiry && now < parseInt(guestExpiry)) {
+        const remaining = parseInt(guestExpiry) - now;
+        if (timerDisplay) timerDisplay.textContent = 'Осталось времени: ' + formatGuestTime(remaining);
+        startGuestTimer(existingGuest);
+        generateGuestAccounts();
+        modal.style.display = 'flex';
+        return;
+    }
+    generateGuestAccounts();
+    startGuestTimer(null);
+    if (timerDisplay) timerDisplay.textContent = '';
+    modal.style.display = 'flex';
+}
+function closeGuestModal() {
+    document.getElementById('guestModal').style.display = 'none';
+}
 
-        // Обновить аватар в меню пользователя в шапке
+function generateGuestAccounts() {
+    const adjectives = ['Тихий','Яркий','Смелый','Тёмный','Лёгкий','Быстрый','Золотой','Стальной','Неоновый','Космический','Тайный','Добрый','Горячий','Ледяной','Дикий'];
+    const nouns = ['Лис','Волк','Орёл','Тигр','Пантера','Ягуар','Кобра','Дракон','Феникс','Медведь','Барс','Лиса','Кролик','Енот','Сова'];
+    const usedNames = new Set();
+    const accounts = [];
+    while (accounts.length < 2) {
+        const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+        const noun = nouns[Math.floor(Math.random() * nouns.length)];
+        const num = Math.floor(Math.random() * 9999).toString().padStart(4, '0');
+        const username = 'Гость_' + adj + noun + num;
+        if (!usedNames.has(username)) {
+            usedNames.add(username);
+            const password = Math.random().toString(36).slice(-8) + Math.random().toString(36).slice(-4);
+            accounts.push({username: username, password: password});
+        }
+    }
+    const container = document.getElementById('guestCards');
+    if (!container) return;
+    container.innerHTML = accounts.map(function(acc) {
+        return '<div class="guest-card" onclick="selectGuestAccount(\'' + acc.username.replace(/'/g, "\\'") + '\', \'' + acc.password.replace(/'/g, "\\'") + '\')" style="background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.9)); border: 2px solid rgba(16,185,129,0.3); border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; color: white;" onmouseover="this.style.borderColor=\'#10b981\'; this.style.transform=\'translateY(-2px)\'; this.style.boxShadow=\'0 8px 25px rgba(16,185,129,0.2)\'" onmouseout="this.style.borderColor=\'rgba(16,185,129,0.3)\'; this.style.transform=\'translateY(0)\'; this.style.boxShadow=\'none\'"><div style="font-size: 2.5rem; margin-bottom: 12px;">👤</div><div style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #34d399;">' + acc.username + '</div><div style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px; word-break: break-all;">Пароль: ' + acc.password + '</div><div style="font-size: 0.8rem; color: #64748b; background: rgba(255,255,255,0.05); padding: 6px 10px; border-radius: 6px; display: inline-block;">Лимит: 5 скачиваний / шарингов</div></div>';
+    }).join('');
+}
+
+async function selectGuestAccount(username, password) {
+    const now = Date.now();
+    const expiry = now + 24 * 60 * 60 * 1000;
+    localStorage.setItem('username', username);
+    localStorage.setItem('password', password);
+    localStorage.setItem('guestUsername', username);
+    localStorage.setItem('guestExpiry', expiry.toString());
+    localStorage.setItem('isGuest', 'true');
+    localStorage.setItem('guestDownloads', '0');
+    localStorage.setItem('guestShares', '0');
+    localStorage.setItem('userCreatedAt', new Date().toISOString());
+    try {
+        if (database) {
+            await database.ref('users/' + username.toLowerCase()).set({
+                username: username,
+                password: password,
+                isGuest: true,
+                createdAt: new Date().toISOString(),
+                expiresAt: new Date(expiry).toISOString(),
+                downloads: 0,
+                shares: 0,
+                downloadsCount: 0,
+                isDeveloper: false,
+                hasBadge: false
+            });
+        }
+    } catch (e) {
+        console.warn('Не удалось сохранить гостя в Firebase:', e);
+    }
+    closeGuestModal();
+    updateAuthUI();
+    showNotification('Вход как гость выполнен! Аккаунт активен 24 часа.');
+    const timerDisplay = document.getElementById('guestTimerDisplay');
+    if (timerDisplay) timerDisplay.textContent = 'Осталось времени: ' + formatGuestTime(24 * 60 * 60 * 1000);
+    startGuestTimer(username);
+    showUserPage();
+}
+
+function trackGuestDownload() {
+    if (localStorage.getItem('isGuest') !== 'true') return true;
+    let downloads = parseInt(localStorage.getItem('guestDownloads') || '0');
+    downloads++;
+    localStorage.setItem('guestDownloads', downloads.toString());
+    const username = localStorage.getItem('guestUsername');
+    if (username && database) {
+        database.ref('users/' + username.toLowerCase()).update({ downloads: downloads }).catch(() => {});
+    }
+    if (downloads >= 5) {
+        deleteGuestAccount(username);
+        showNotification('Лимит скачиваний гостевого аккаунта исчерпан (5/5). Аккаунт удалён.');
+        return false;
+    }
+    showNotification('Скачивание ' + downloads + '/5');
+    return true;
+}
+
+function trackGuestShare() {
+    if (localStorage.getItem('isGuest') !== 'true') return true;
+    let shares = parseInt(localStorage.getItem('guestShares') || '0');
+    shares++;
+    localStorage.setItem('guestShares', shares.toString());
+    const username = localStorage.getItem('guestUsername');
+    if (username && database) {
+        database.ref('users/' + username.toLowerCase()).update({ shares: shares }).catch(() => {});
+    }
+    if (shares >= 5) {
+        deleteGuestAccount(username);
+        showNotification('Лимит шаринга гостевого аккаунта исчерпан (5/5). Аккаунт удалён.');
+        return false;
+    }
+    showNotification('Шаринг ' + shares + '/5');
+    return true;
+}
+
+function deleteGuestAccount(username) {
+    if (!username) return;
+    if (database) {
+        database.ref('users/' + username.toLowerCase()).remove().catch(function(e) {
+            console.warn('Не удалось удалить гостя из Firebase:', e);
+        });
+    }
+    localStorage.removeItem('username');
+    localStorage.removeItem('password');
+    localStorage.removeItem('guestUsername');
+    localStorage.removeItem('guestExpiry');
+    localStorage.removeItem('isGuest');
+    localStorage.removeItem('guestDownloads');
+    localStorage.removeItem('guestShares');
+    localStorage.removeItem('userCreatedAt');
+    localStorage.removeItem('userDownloads_' + username.toLowerCase());
+    localStorage.removeItem('userDownloads');
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const userMenu = document.getElementById('userMenu');
+    if (loginBtn) loginBtn.style.display = 'flex';
+    if (registerBtn) registerBtn.style.display = 'flex';
+    if (userMenu) userMenu.style.display = 'none';
+    const emptyState = document.getElementById('guestEmptyState');
+    const cardsContainer = document.getElementById('guestCards');
+    if (emptyState) emptyState.style.display = 'block';
+    if (cardsContainer) cardsContainer.style.display = 'none';
+    switchToMain();
+}
+
+function startGuestTimer(username) {
+    const guestExpiry = localStorage.getItem('guestExpiry');
+    if (!guestExpiry) return;
+    const timerDisplay = document.getElementById('guestTimerDisplay');
+    if (!timerDisplay) return;
+    function updateTimer() {
+        const now = Date.now();
+        const remaining = parseInt(guestExpiry) - now;
+        if (remaining <= 0) {
+            timerDisplay.textContent = 'Время истекло';
+            if (localStorage.getItem('isGuest') === 'true') {
+                deleteGuestAccount(username);
+                showNotification('Срок действия гостевого аккаунта истек (24 часа).');
+            }
+            return;
+        }
+        timerDisplay.textContent = 'Осталось времени: ' + formatGuestTime(remaining);
+    }
+    updateTimer();
+    var interval = setInterval(updateTimer, 1000);
+    var modal = document.getElementById('guestModal');
+    var observer = new MutationObserver(function() {
+        if (modal.style.display === 'none') {
+            clearInterval(interval);
+            observer.disconnect();
+        }
+    });
+    observer.observe(modal, { attributes: true, attributeFilter: ['style'] });
+}
+
+function formatGuestTime(ms) {
+    var totalSeconds = Math.floor(ms / 1000);
+    var hours = Math.floor(totalSeconds / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    return hours.toString().padStart(2, '0') + ':' + minutes.toString().padStart(2, '0') + ':' + seconds.toString().padStart(2, '0');
+}
+
+window.showGuestModal = showGuestModal;
+window.closeGuestModal = closeGuestModal;
+window.generateGuestAccounts = generateGuestAccounts;
+window.selectGuestAccount = selectGuestAccount;
+window.trackGuestDownload = trackGuestDownload;
+window.trackGuestShare = trackGuestShare;
+window.deleteGuestAccount = deleteGuestAccount;
+
         function updateNavAvatar() {
             const avatarDisplay = document.getElementById('navAvatarDisplay');
             
@@ -3999,7 +4215,7 @@ async function handleReplyComment(gameId, commentId) {
         function requireAuth() {
             const username = localStorage.getItem('username');
             if (!username) {
-                showNotification('Чтобы скачивать и делиться играми, войдите или зарегистрируйтесь');
+                showAuthModal('login');
                 return false;
             }
             return true;
@@ -4008,6 +4224,7 @@ async function handleReplyComment(gameId, commentId) {
         // Обработчик скачивания с отслеживанием
         function handleDownload(gameId, gameName, torrentUrl) {
             if (!requireAuth()) return;
+            if (localStorage.getItem('isGuest') === 'true' && !trackGuestDownload()) return;
             trackDownload(gameId, gameName);
             window.open(torrentUrl, '_blank');
         }
@@ -4722,7 +4939,7 @@ function switchToMain() {
                                 <span class="minecraft-item-size"><i class="fas fa-download"></i> ${item.size || 'N/A'}</span>
                                 <span class="minecraft-item-version">v${item.version || item.year || '1.0'}</span>
                             </div>
-                            <a href="https://forzes-download.forzes.workers.dev/" download class="download-btn">
+                            <a href="https://forzes-download.forzes.workers.dev/" download class="download-btn" onclick="if(!requireAuth()) return false;">
     <i class="fas fa-download"></i> Скачать
 </a>
                         </div>
@@ -6435,6 +6652,7 @@ if (game.status === 'available') {
         // Функция поделиться игрой
         function shareGame(gameId) {
             if (!requireAuth()) return;
+            if (localStorage.getItem('isGuest') === 'true' && !trackGuestShare()) return;
             const encodedId = encodeURIComponent(gameId);
             const url = `${window.location.origin}${window.location.pathname}?game=${encodedId}`;
             navigator.clipboard.writeText(url).then(function() {
@@ -7354,6 +7572,7 @@ window.submitProblemReport = async function (event) {
 
             // Инкремент общего счётчика (вызывается из trackDownload и прямых кнопок «Скачать»)
             window.bumpSiteDownloads = function () {
+                if (localStorage.getItem('isGuest') === 'true' && !trackGuestDownload()) return;
                 try {
                     if (typeof firebase === 'undefined' || !firebase.database) return;
                     firebase.database().ref('downloads/total')
